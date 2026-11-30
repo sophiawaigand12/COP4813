@@ -1,0 +1,123 @@
+[
+  {
+    "Name": "WordPress",
+    "Support": [
+      { "text": "Open Source (GPLv2)", "url": "https://wordpress.org" },
+      { "text": "Supported by most hosting companies", "url": "https://wordpress.org" }
+    ],
+    "Technology": [
+      { "text": "PHP", "url": "https://php.net" },
+      { "text": "MySQL / MariaDB", "url": "https://wordpress.org" },
+      { "text": "HTML/CSS/JS (React for Gutenberg)", "url": "https://wordpress.org" }
+    ],
+    "Capabilities": [
+      { "text": "Extensive theme ecosystem", "url": "https://wordpress.org" },
+      { "text": "60,000+ plugins", "url": "https://wordpress.org" },
+      { "text": "REST API for headless use", "url": "https://wordpress.org" }
+    ],
+    "Limitations": [
+      { "text": "Vulnerabilities via third-party plugins", "url": "https://wordpress.org" },
+      { "text": "Requires frequent core/plugin updates", "url": "https://wordpress.org" }
+    ],
+    "Examples": [
+      { "text": "WordPress.org", "url": "https://wordpress.org/" },
+      { "text": "TechCrunch", "url": "https://techcrunch.com" }
+    ]
+  },
+  {
+    "Name": "Drupal",
+    "Support": [
+      { "text": "Open Source (GPL)", "url": "https://drupal.org" },
+      { "text": "Enterprise support via Acquia & community", "url": "https://drupal.org" }
+    ],
+    "Technology": [
+      { "text": "PHP (Symfony framework)", "url": "https://drupal.org" },
+      { "text": "MySQL, PostgreSQL, or SQLite", "url": "https://drupal.org" },
+      { "text": "Twig templating & JavaScript", "url": "https://drupal.org" }
+    ],
+    "Capabilities": [
+      { "text": "Granular user roles and permissions", "url": "https://drupal.org" },
+      { "text": "Custom content types and taxonomy", "url": "https://drupal.org" },
+      { "text": "Built-in multilingual support", "url": "https://drupal.org" }
+    ],
+    "Limitations": [
+      { "text": "Steep learning curve for beginners", "url": "https://drupal.org" },
+      { "text": "Higher developer maintenance cost", "url": "https://drupal.org" }
+    ],
+    "Examples": [
+      { "text": "NASA", "url": "https://nasa.gov" }
+    ]
+  },
+  {
+    "Name": "Joomla",
+    "Support": [
+      { "text": "Open Source (GPLv2+)", "url": "https://joomla.org" },
+      { "text": "Community forums & volunteer support", "url": "https://joomla.org" }
+    ],
+    "Technology": [
+      { "text": "PHP", "url": "https://joomla.org" },
+      { "text": "MySQL, MariaDB, or PostgreSQL", "url": "https://joomla.org" },
+      { "text": "Bootstrap, HTML5, CSS3, JavaScript", "url": "https://joomla.org" }
+    ],
+    "Capabilities": [
+      { "text": "Built-in Access Control Lists (ACL)", "url": "https://joomla.org" },
+      { "text": "Native multilingual management", "url": "https://joomla.org" },
+      { "text": "Custom templates and extensions", "url": "https://joomla.org" }
+    ],
+    "Limitations": [
+      { "text": "Smaller extension marketplace than WordPress", "url": "https://joomla.org" },
+      { "text": "Complex backend interface for non-technical users", "url": "https://joomla.org" }
+    ],
+    "Examples": [
+      { "text": "Joomla.org", "url": "https://joomla.org" }
+    ]
+  },
+  {
+    "Name": "Shopify",
+    "Support": [
+      { "text": "Proprietary SaaS (Supported by Shopify Inc.)", "url": "https://shopify.com" },
+      { "text": "24/7 customer support & hosted infrastructure", "url": "https://shopify.com" }
+    ],
+    "Technology": [
+      { "text": "Ruby on Rails (Backend)", "url": "https://shopify.engineering" },
+      { "text": "MySQL & Redis (Data Layer)", "url": "https://shopify.engineering" },
+      { "text": "Liquid templating, HTML/CSS/JS", "url": "https://github.io" }
+    ],
+    "Capabilities": [
+      { "text": "Built-in e-commerce checkout and payments", "url": "https://shopify.com" },
+      { "text": "App Store with 8,000+ integrations", "url": "https://shopify.com" },
+      { "text": "Customizable Liquid themes", "url": "https://shopify.com" }
+    ],
+    "Limitations": [
+      { "text": "Monthly subscription and transaction fees", "url": "https://shopify.com" },
+      { "text": "Limited server-side customization", "url": "https://shopify.dev" }
+    ],
+    "Examples": [
+      { "text": "Gymshark", "url": "https://gymshark.com" }
+    ]
+  },
+  {
+    "Name": "Ghost",
+    "Support": [
+      { "text": "Open Source (MIT License)", "url": "https://github.com" },
+      { "text": "Managed hosting via Ghost(Pro) or self-hosted", "url": "https://ghost.org" }
+    ],
+    "Technology": [
+      { "text": "Node.js (Backend)", "url": "https://ghost.org" },
+      { "text": "MySQL 8 (Database Layer)", "url": "https://ghost.org" },
+      { "text": "Handlebars.js, Ember.js, HTML/CSS", "url": "https://ghost.org" }
+    ],
+    "Capabilities": [
+      { "text": "Native email newsletters and memberships", "url": "https://ghost.org" },
+      { "text": "Built-in SEO and fast performance", "url": "https://ghost.orghelpers/" },
+      { "text": "Content API for headless architectures", "url": "https://ghost.org" }
+    ],
+    "Limitations": [
+      { "text": "Focused strictly on publishing (not e-commerce)", "url": "https://ghost.org" },
+      { "text": "Fewer third-party themes than WordPress", "url": "https://ghost.org" }
+    ],
+    "Examples": [
+      { "text": "Mozilla Blog", "url": "https://mozilla.org" }
+    ]
+  }
+]
