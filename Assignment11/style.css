@@ -1,0 +1,270 @@
+:root {
+  --dsc-blue: #371988;
+  --dsc-light-blue: #b8aaf8;
+  --green: #1e7e34;
+  --green-bg: #eaf6ec;
+  --gray-dark: #333;
+  --gray-muted: #6c757d;
+  --bg-page: #ebc3fd;
+  --card-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--gray-dark);
+  padding-bottom: 40px;
+}
+
+header {
+  background-color: var(--dsc-blue);
+  color: white;
+  padding: 20px 30px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.header-content {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.stats-bar {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-weight: 600;
+}
+
+.dashboard {
+  max-width: 1300px;
+  margin: 25px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 20px;
+}
+
+.board-column {
+  background: white;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  min-height: 550px;
+}
+
+.column-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #eee;
+}
+
+.column-hint {
+  font-size: 0.85rem;
+  color: var(--gray-muted);
+  margin: 8px 0 14px;
+}
+
+.badge {
+  background: var(--dsc-blue);
+  color: white;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+}
+
+.course-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 4px;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+.course-list.drag-over {
+  background-color: var(--dsc-light-blue);
+  outline: 2px dashed var(--dsc-blue);
+}
+
+/* Course Cards */
+.course-card {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-left: 5px solid var(--dsc-blue);
+  border-radius: 6px;
+  padding: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  transition: transform 0.15s;
+}
+
+.course-card.available {
+  border-left-color: var(--green);
+  cursor: grab;
+}
+
+.course-card.taken {
+  border-left-color: var(--dsc-blue);
+  background-color: #f8fbff;
+}
+
+.course-card.locked {
+  border-left-color: #adb5bd;
+  background-color: #f8f9fa;
+  opacity: 0.85;
+}
+
+.course-card.excluded {
+  border-left-color: #dc3545;
+  background-color: #fff5f5;
+  opacity: 0.7;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 6px;
+}
+
+.course-code {
+  font-weight: 700;
+  color: var(--dsc-blue);
+  font-size: 1rem;
+}
+
+.course-credits {
+  font-size: 0.8rem;
+  background: #eee;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.course-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+}
+
+.course-meta {
+  font-size: 0.8rem;
+  color: #555;
+  margin-bottom: 8px;
+}
+
+.course-note-preview {
+  font-size: 0.8rem;
+  background: #fff9db;
+  border-left: 3px solid #fcc419;
+  padding: 6px 8px;
+  margin-bottom: 10px;
+  border-radius: 3px;
+  color: #495057;
+}
+
+.card-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.btn-primary {
+  background: var(--dsc-blue);
+  color: white;
+}
+
+.btn-take {
+  background: var(--green);
+  color: white;
+}
+
+.btn-remove {
+  background: #e03131;
+  color: white;
+}
+
+.btn-note {
+  background: #e9ecef;
+  color: #333;
+}
+
+.btn-secondary {
+  background: white;
+  color: var(--dsc-blue);
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: white;
+  padding: 24px;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 480px;
+  position: relative;
+}
+
+.close-btn {
+  position: absolute;
+  right: 16px;
+  top: 12px;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.modal-subtitle {
+  font-size: 0.85rem;
+  color: var(--gray-muted);
+  margin: 6px 0 14px;
+}
+
+textarea {
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  resize: vertical;
+}
+
+.modal-actions {
+  margin-top: 14px;
+  text-align: right;
+}

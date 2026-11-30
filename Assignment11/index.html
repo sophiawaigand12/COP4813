@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSC Class Advising Tool</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <div>
+        <h1 id="program-title">Loading Program...</h1>
+        <p id="institution-name">Daytona State College • Interactive Degree Planner</p>
+      </div>
+      <div class="stats-bar">
+        <span id="credits-earned">Credits Completed: 0</span>
+        <button id="reset-btn" class="btn-secondary">Reset Progress</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <!-- Column 1: Completed Courses -->
+    <section class="board-column" id="col-taken">
+      <div class="column-header taken-header">
+        <h2>✅ Courses Taken</h2>
+        <span class="badge" id="count-taken">0</span>
+      </div>
+      <p class="column-hint">Click a course in "Can Take" or drag it here to mark complete.</p>
+      <div class="course-list" id="list-taken" data-status="taken"></div>
+    </section>
+
+    <!-- Column 2: Eligible Courses -->
+    <section class="board-column" id="col-available">
+      <div class="column-header available-header">
+        <h2>🟢 Classes You CAN Take</h2>
+        <span class="badge" id="count-available">0</span>
+      </div>
+      <p class="column-hint">Prerequisites met! Click "+ Take" or drag to Courses Taken.</p>
+      <div class="course-list" id="list-available" data-status="available"></div>
+    </section>
+
+    <!-- Column 3: Locked / Disabled Courses -->
+    <section class="board-column" id="col-locked">
+      <div class="column-header locked-header">
+        <h2>🔒 Locked / Excluded</h2>
+        <span class="badge" id="count-locked">0</span>
+      </div>
+      <p class="column-hint">Missing prerequisites or disabled by an equivalent course.</p>
+      <div class="course-list" id="list-locked" data-status="locked"></div>
+    </section>
+  </main>
+
+  <!-- Modal for Viewing & Attaching Course Notes -->
+  <div id="note-modal" class="modal hidden">
+    <div class="modal-content">
+      <span id="close-modal" class="close-btn">&times;</span>
+      <h3 id="modal-course-title">Course Notes</h3>
+      <p class="modal-subtitle" id="modal-course-prereqs"></p>
+      <label for="course-note-input">Advising Note (Saved to Session Data):</label>
+      <textarea id="course-note-input" rows="4" placeholder="Enter advising notes or reminders..."></textarea>
+      <div class="modal-actions">
+        <button id="save-note-btn" class="btn-primary">Save Note</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

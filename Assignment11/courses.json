@@ -1,0 +1,88 @@
+{
+  "programName": "B.S. in Information Technology (B.S.I.T.)",
+  "institution": "Daytona State College",
+  "courses": [
+    {
+      "id": "COP1000",
+      "title": "Principles of Computer Programming",
+      "credits": 3,
+      "category": "Lower-Level Core",
+      "prerequisites": [],
+      "excludes": [],
+      "notes": "Foundational programming course required before moving into Java or C++."
+    },
+    {
+      "id": "COP2800",
+      "title": "Computer Programming Java",
+      "credits": 3,
+      "category": "Programming Track (Pick One)",
+      "prerequisites": [
+        { "type": "AND", "courses": ["COP1000"] }
+      ],
+      "excludes": ["COP2001"],
+      "notes": "Students must select either COP2800 (Java) OR COP2001 (C++), but do not need to take both."
+    },
+    {
+      "id": "COP2001",
+      "title": "Computer Programming C++",
+      "credits": 3,
+      "category": "Programming Track (Pick One)",
+      "prerequisites": [
+        { "type": "AND", "courses": ["COP1000"] }
+      ],
+      "excludes": ["COP2800"],
+      "notes": "Students must select either COP2001 (C++) OR COP2800 (Java), but do not need to take both."
+    },
+    {
+      "id": "CET1112",
+      "title": "Digital Fundamentals",
+      "credits": 3,
+      "category": "Lower-Level Core",
+      "prerequisites": [],
+      "excludes": [],
+      "notes": "Entry-level hardware and logic gate course."
+    },
+    {
+      "id": "CTS1131",
+      "title": "Computer Maintenance & Repair",
+      "credits": 3,
+      "category": "Lower-Level Core",
+      "prerequisites": [],
+      "excludes": [],
+      "notes": "Covers PC hardware troubleshooting and OS installation."
+    },
+    {
+      "id": "COP3530",
+      "title": "Data Structures",
+      "credits": 3,
+      "category": "Upper-Level Core",
+      "prerequisites": [
+        { "type": "OR", "courses": ["COP2800", "COP2001"] }
+      ],
+      "excludes": [],
+      "notes": "Requires completion of either Java (COP2800) or C++ (COP2001)."
+    },
+    {
+      "id": "CNT3104",
+      "title": "Introduction to Telecommunications",
+      "credits": 3,
+      "category": "Upper-Level Core",
+      "prerequisites": [
+        { "type": "AND", "courses": ["CET1112", "CTS1131"] }
+      ],
+      "excludes": [],
+      "notes": "Requires both Digital Fundamentals AND Computer Maintenance."
+    },
+    {
+      "id": "CIS4327",
+      "title": "Information Systems Senior Project",
+      "credits": 3,
+      "category": "Capstone",
+      "prerequisites": [
+        { "type": "AND", "courses": ["COP3530", "CNT3104"] }
+      ],
+      "excludes": [],
+      "notes": "Final capstone course. Must be taken in your graduating semester."
+    }
+  ]
+}
