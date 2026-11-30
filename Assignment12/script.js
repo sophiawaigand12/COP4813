@@ -22,7 +22,7 @@ document.addEventListener("DOMContentLoaded", () => {
       </td></tr>`;
     });
 
-  // Helper function to create bulleted lists with clickable source links
+  // Helper function 
   function createListCell(items) {
     const td = document.createElement("td");
     const ul = document.createElement("ul");
