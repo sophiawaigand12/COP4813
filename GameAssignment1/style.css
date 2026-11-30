@@ -1,0 +1,265 @@
+:root {
+  --bg-color: #f4beff;
+  --card-bg: #fcebff;
+  --primary: #c870da;
+  --secondary: #4f3157;
+  --accent: #ff62ea;
+  --gold: #ecaeff;
+  --text: #311555;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text);
+  margin: 0;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.game-container {
+  background: var(--card-bg);
+  max-width: 600px;
+  width: 100%;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(61, 64, 91, 0.15);
+  padding: 24px;
+  border: 3px solid var(--secondary);
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px dashed var(--gold);
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  color: var(--secondary);
+}
+
+.rules-btn {
+  background: var(--secondary);
+  color: #ffffff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.rules-btn:hover {
+  background: var(--primary);
+}
+
+/* Performance Metrics Bar */
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.stat-box {
+  background: var(--bg-color);
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--gold);
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #666666;
+}
+
+.stat-value {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: var(--secondary);
+  margin-top: 4px;
+}
+
+/* Active Game Area */
+.prompt-area {
+  text-align: center;
+  background: var(--secondary);
+  color: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.current-word {
+  font-size: 2.2rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin: 8px 0;
+  text-transform: uppercase;
+}
+
+.highlight-letter {
+  color: var(--gold);
+  text-decoration: underline;
+}
+
+.input-group {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+input[type="text"] {
+  flex: 1;
+  padding: 14px;
+  font-size: 1.1rem;
+  border: 2px solid var(--secondary);
+  border-radius: 10px;
+  outline: none;
+  text-transform: uppercase;
+}
+
+input[type="text"]:focus {
+  border-color: var(--primary);
+}
+
+.submit-btn {
+  background: var(--primary);
+  color: #ffffff;
+  border: none;
+  padding: 0 24px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+.submit-btn:active {
+  transform: scale(0.97);
+}
+
+.feedback {
+  min-height: 24px;
+  text-align: center;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.feedback.error {
+  color: #d90429;
+}
+
+.feedback.success {
+  color: #2b9348;
+}
+
+.feedback.bonus {
+  color: #d97706;
+}
+
+/* Yarn Trail (History) */
+.yarn-trail-container {
+  background: var(--bg-color);
+  padding: 12px;
+  border-radius: 10px;
+  min-height: 80px;
+}
+
+.yarn-title {
+  font-size: 0.85rem;
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: var(--secondary);
+}
+
+.word-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  background: #ffffff;
+  border: 1px solid var(--secondary);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.chip.cat-bonus {
+  background: var(--gold);
+  border-color: #d97706;
+}
+
+/* Rules & Game Over Overlay */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.modal-content {
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 16px;
+  max-width: 480px;
+  width: 100%;
+  border: 3px solid var(--secondary);
+}
+
+.game-over-content {
+  text-align: center;
+}
+
+.final-stats {
+  font-size: 1.2rem;
+}
+
+.modal-content h2 {
+  margin-top: 0;
+  color: var(--primary);
+}
+
+.modal-content ul {
+  padding-left: 20px;
+  line-height: 1.6;
+}
+
+.close-btn {
+  background: var(--secondary);
+  color: #ffffff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 100%;
+  font-size: 1rem;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.close-btn:hover {
+  background: var(--primary);
+}

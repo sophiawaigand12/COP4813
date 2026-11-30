@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Purr-suit of Words | Cat Word Chain Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="game-container">
+    <header>
+      <h1>🐱 Purr-suit of Words</h1>
+      <button class="rules-btn" id="openRulesBtn">📜 Rules</button>
+    </header>
+
+    <!-- Player Performance  -->
+    <div class="stats-bar">
+      <div class="stat-box">
+        <div class="stat-label">Score</div>
+        <div class="stat-value" id="scoreDisplay">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Yarn Chain</div>
+        <div class="stat-value" id="streakDisplay">1</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Cat Lives</div>
+        <div class="stat-value" id="livesDisplay">9 🐾</div>
+      </div>
+    </div>
+
+    <!-- Active Game -->
+    <div class="prompt-area">
+      <div>Current Word on the Yarn:</div>
+      <div class="current-word" id="currentWordDisplay">CAT</div>
+      <div id="instructionHint">Type a word starting with <strong>T</strong></div>
+    </div>
+
+    <div class="input-group">
+      <input type="text" id="wordInput" placeholder="Enter your word..." autocomplete="off">
+      <button class="submit-btn" id="submitBtn">Pounce!</button>
+    </div>
+
+    <div class="feedback" id="feedbackMsg"></div>
+
+    <div class="yarn-trail-container">
+      <div class="yarn-title">🧶 Yarn Trail (Used Words):</div>
+      <div class="word-chips" id="yarnTrail"></div>
+    </div>
+  </div>
+
+  <!-- Instructions / Rules  -->
+  <div class="modal" id="rulesModal">
+    <div class="modal-content">
+      <h2>🐾 How to Play Purr-suit of Words</h2>
+      <ul>
+        <li><strong>Chain the Letters:</strong> Enter a new English word that begins with the <strong>last letter</strong> of the current word.</li>
+        <li><strong>No Repeats:</strong> You cannot reuse any word already in your Yarn Trail.</li>
+        <li><strong>Minimum Length:</strong> Words must be at least 3 letters long (letters A-Z only).</li>
+        <li><strong>Catnip Bonus (2x Points):</strong> Play a cat-themed word (e.g., <em>MEOW, WHISKERS, PURR, TUNA, PAW, CLAW, FELINE, TABBY, YARN</em>) for double points!</li>
+        <li><strong>9 Lives:</strong> Invalid words or broken chains cost 1 life. Lose all 9 lives and it's Game Over!</li>
+      </ul>
+      <button class="close-btn" id="closeRulesBtn">Let's Play!</button>
+    </div>
+  </div>
+
+  <!-- Game Over  -->
+  <div class="modal" id="gameOverModal">
+    <div class="modal-content game-over-content">
+      <h2>😿 Out of Lives!</h2>
+      <p>Your cat curled up for a nap. Here is how you performed:</p>
+      <p class="final-stats">
+        Final Score: <strong id="finalScore">0</strong><br>
+        Longest Yarn Chain: <strong id="finalChain">0</strong> words
+      </p>
+      <button class="close-btn" id="resetGameBtn">Play Again 🔄</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
