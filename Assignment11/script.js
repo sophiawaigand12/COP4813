@@ -50,14 +50,14 @@ function checkPrerequisites(course) {
   };
 }
 
-// Check if course is disabled because an equivalent/excluded course was taken
+
 function checkExclusion(course) {
   if (!course.excludes || course.excludes.length === 0) return null;
   const takenEquivalent = course.excludes.find((c) => takenCourses.has(c));
   return takenEquivalent ? `Disabled: ${takenEquivalent} already taken` : null;
 }
 
-// Render all three columns dynamically
+
 function renderBoard() {
   const listTaken = document.getElementById("list-taken");
   const listAvailable = document.getElementById("list-available");
@@ -100,7 +100,7 @@ function renderBoard() {
   document.getElementById("credits-earned").textContent = `Credits Completed: ${totalCredits}`;
 }
 
-// Build an individual course card element
+// individual course card element
 function createCourseCard(course, status, statusText) {
   const card = document.createElement("div");
   card.className = `course-card ${status}`;
@@ -169,7 +169,7 @@ function cascadeUnmetPrerequisites() {
   }
 }
 
-// Drag-and-drop support between "Taken" and "Available"
+// Drag-and-drop "Taken" and "Available"
 function setupDragAndDrop() {
   const dropZones = [
     document.getElementById("list-taken"),
@@ -204,7 +204,7 @@ function setupDragAndDrop() {
   });
 }
 
-// Note attachment modal logic
+
 function openNoteModal(courseId) {
   activeCourseForNote = programData.courses.find((c) => c.id === courseId);
   if (!activeCourseForNote) return;

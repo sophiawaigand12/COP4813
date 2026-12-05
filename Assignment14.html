@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Purr-suit of Words — Cat Train Edition</title>
+  <style>
+    :root {
+      --bg: #ffdbfd;
+      --card: #f8c2fd;
+      --primary: #cb53d6;
+      --primary-dark: #3b0b3f;
+      --secondary: #3d405b;
+      --accent: #81b29a;
+      --gold: #f835ff;
+      --danger: #e63946;
+      --text: #220422;
+      --muted: #6c757d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .game-container {
+      background: var(--card);
+      width: 100%;
+      max-width: 780px;
+      border-radius: 22px;
+      box-shadow: 0 14px 34px rgba(61, 64, 91, 0.14);
+      padding: 26px;
+      border: 3px solid var(--gold);
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      border-bottom: 2px dashed #eee;
+      padding-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    h1 {
+      font-size: 1.55rem;
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-small {
+      background: var(--gold);
+      color: var(--secondary);
+      border: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s;
+      font-size: 0.9rem;
+    }
+
+    .btn-small:hover {
+      transform: scale(1.04);
+    }
+
+    /* Level Selector Tabs */
+    .level-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .level-tab {
+      background: #f1f3f5;
+      border: 2px solid transparent;
+      padding: 10px 8px;
+      border-radius: 12px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s;
+    }
+
+    .level-tab.active {
+      background: #fff8eb;
+      border-color: var(--primary);
+    }
+
+    .level-tab strong {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--secondary);
+    }
+
+    .level-tab span {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* Performance Tracker Bar */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      background: #f8f9fa;
+      padding: 12px;
+      border-radius: 14px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .stat-box span {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .stat-box strong {
+      font-size: 1.2rem;
+      color: var(--secondary);
+    }
+
+    /* Train Track Drop Zone */
+    .track-section {
+      background: var(--secondary);
+      color: white;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .track-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+      color: var(--gold);
+    }
+
+    .train-track {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 14px 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      min-height: 82px;
+      border-bottom: 4px dashed rgba(255, 255, 255, 0.3);
+    }
+
+    .train-car {
+      background: #fff;
+      color: var(--secondary);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      box-shadow: 0 4px 0 #cbd5e1;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    .train-car.engine {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 4px 0 var(--primary-dark);
+      cursor: default;
+    }
+
+    .train-car.catnip {
+      background: var(--gold);
+      box-shadow: 0 4px 0 #d4a359;
+    }
+
+    .train-car:not(.engine):hover {
+      transform: translateY(-2px);
+      background: #ffe5e5;
+    }
+
+    .train-car::after {
+      content: "🔗";
+      position: absolute;
+      right: -13px;
+      font-size: 0.8rem;
+      z-index: 2;
+    }
+
+    .drop-slot {
+      border: 2px dashed var(--gold);
+      border-radius: 10px;
+      padding: 10px 18px;
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      transition: all 0.2s;
+      background: rgba(242, 204, 143, 0.1);
+    }
+
+    .drop-slot.drag-over {
+      background: rgba(129, 178, 154, 0.35);
+      border-color: var(--accent);
+      color: #fff;
+      transform: scale(1.05);
+    }
+
+    .feedback-msg {
+      font-size: 0.95rem;
+      font-weight: 600;
+      min-height: 24px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .msg-error { color: var(--danger); }
+    .msg-success { color: #2a9d8f; }
+    .msg-bonus { color: #bf32cc; }
+
+    /* Word Bank Basket */
+    .basket-section {
+      background: #fdfaf5;
+      border: 2px solid #eee;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .basket-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .basket-header h3 {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .word-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      min-height: 95px;
+    }
+
+    .word-tile {
+      background: white;
+      border: 2px solid var(--secondary);
+      color: var(--secondary);
+      padding: 10px 15px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      cursor: grab;
+      user-select: none;
+      box-shadow: 0 3px 0 var(--secondary);
+      transition: transform 0.15s, opacity 0.2s;
+    }
+
+    .word-tile:active {
+      cursor: grabbing;
+    }
+
+    .word-tile:hover {
+      transform: translateY(-2px);
+    }
+
+    .word-tile.catnip-tile {
+      border-color: #bb2cc0;
+      background: #fdcfff;
+    }
+
+    .word-tile.dragging {
+      opacity: 0.4;
+    }
+
+    .letter-badge {
+      color: var(--primary-dark);
+      text-decoration: underline;
+    }
+
+    /* Bottom Action Buttons */
+    .controls-row {
+      display: flex;
+      gap: 10px;
+      justify-content: space-between;
+    }
+
+    .btn-action {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn-undo {
+      background: #e9ecef;
+      color: var(--secondary);
+    }
+
+    .btn-finish {
+      background: var(--accent);
+      color: white;
+    }
+
+    .btn-action:hover {
+      opacity: 0.9;
+    }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(43, 45, 66, 0.72);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-card {
+      background: white;
+      padding: 28px;
+      border-radius: 18px;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    }
+
+    .modal-card h2 {
+      color: var(--secondary);
+      margin-bottom: 12px;
+    }
+
+    .modal-card ul {
+      margin-left: 20px;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .modal-card li {
+      margin-bottom: 6px;
+    }
+
+    .btn-primary-full {
+      width: 100%;
+      padding: 12px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .summary-box {
+      background: #f8f9fa;
+      padding: 16px;
+      border-radius: 12px;
+      margin: 16px 0;
+      line-height: 1.8;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="game-container">
+    <header>
+      <h1>🚂 Purr-suit of Words: Cat Train</h1>
+      <div class="header-actions">
+        <button class="btn-small" id="open-rules-btn">📜 Rules</button>
+      </div>
+    </header>
+
+    
+    <div class="level-bar" id="level-bar"></div>
+
+    
+    <div class="stats-bar">
+      <div class="stat-box">
+        <span>Train Length</span>
+        <strong id="length-display">1 / 7</strong>
+      </div>
+      <div class="stat-box">
+        <span>Level Score</span>
+        <strong id="score-display">0</strong>
+      </div>
+      <div class="stat-box">
+        <span>Best Length</span>
+        <strong id="best-display">1</strong>
+      </div>
+      <div class="stat-box">
+        <span>Level Rating</span>
+        <strong id="stars-display">☆☆☆</strong>
+      </div>
+    </div>
+
+    
+    <div class="track-section">
+      <div class="track-header">
+        <span id="theme-title">Theme: Kitten's First Nap</span>
+        <span>Next Letter Needed: <strong id="needed-letter" style="font-size:1.1rem; color:#fff;">P</strong></span>
+      </div>
+      <div class="train-track" id="train-track"></div>
+    </div>
+
+    <div class="feedback-msg" id="feedback-msg">Drag a word starting with the highlighted letter onto the train!</div>
+
+    <!-- Word Bank -->
+    <div class="basket-section">
+      <div class="basket-header">
+        <h3>🧶 Available Word Cars (Includes Extra Decoy Words)</h3>
+        <span style="font-size:0.8rem; color:var(--muted);">Tip: Drag or click a card</span>
+      </div>
+      <div class="word-pool" id="word-pool"></div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls-row">
+      <button class="btn-action btn-undo" id="undo-btn">↩️ Remove Last Car</button>
+      <button class="btn-action btn-undo" id="reset-btn">🔄 Reset Train</button>
+      <button class="btn-action btn-finish" id="finish-btn">🏁 Complete Train</button>
+    </div>
+  </div>
+
+  <!-- Rules -->
+  <div class="modal-overlay" id="rules-modal">
+    <div class="modal-card">
+      <h2>🐾 How to Play Cat Word Train</h2>
+      <ul>
+        <li><strong>Build the Longest Train:</strong> Drag word cards from the basket into the glowing slot at the end of the train.</li>
+        <li><strong>Matching Rule:</strong> Each new train car must start with the <strong>last letter</strong> of the car right before it.</li>
+        <li><strong>Watch for Decoys:</strong> The basket contains <strong>extra words</strong> that lead to dead ends—plan ahead to reach the maximum train length!</li>
+        <li><strong>Catnip Bonus Cars (🐾):</strong> Golden cat-themed words award <strong>2x points</strong> when coupled to your train.</li>
+        <li><strong>Backtrack Anytime:</strong> Click any car on your train (or press <em>Remove Last Car</em>) to uncouple it and try a different route.</li>
+      </ul>
+      <button class="btn-primary-full" id="close-rules-btn">All Aboard!</button>
+    </div>
+  </div>
+
+  <!-- Level Complete Summary Modal -->
+  <div class="modal-overlay hidden" id="summary-modal">
+    <div class="modal-card">
+      <h2 id="summary-title">🎉 Train Completed!</h2>
+      <div class="summary-box">
+        <div><strong>Theme:</strong> <span id="sum-theme"></span></div>
+        <div><strong>Train Length Built:</strong> <span id="sum-length"></span></div>
+        <div><strong>Level Score:</strong> <span id="sum-score"></span> pts</div>
+        <div><strong>Performance Rating:</strong> <span id="sum-stars"></span></div>
+      </div>
+      <p id="sum-tip" style="font-size:0.9rem; color:var(--muted); margin-bottom:10px;"></p>
+      <button class="btn-primary-full" id="next-level-btn">Next Theme Level ➡️</button>
+      <button class="btn-action btn-undo" style="width:100%; margin-top:8px;" id="replay-level-btn">Try for a Longer Train</button>
+    </div>
+  </div>
+
+  <script>
+    // 4 Themed Levels with a guaranteed long chain + extra decoy words
+    const LEVELS = [
+      {
+        id: 0,
+        name: "Level 1",
+        theme: "Kitten's First Nap",
+        engine: "NAP",
+        maxChain: 7, // NAP -> PAW -> WHISKER -> REST -> TAIL -> LITTER -> RESTING (or similar 7-car path)
+        catWords: ["PAW", "WHISKER", "TAIL", "LITTER", "PURR", "YARN"],
+        // Optimal 7-word path: NAP -> PAW -> WHISKER -> REST -> TAIL -> LITTER -> RUG
+        // Extra decoy words included: YARN, MILK, PURR, SOFA
+        words: ["PAW", "WHISKER", "REST", "TAIL", "LITTER", "RUG", "YARN", "MILK", "PURR", "SOFA"]
+      },
+      {
+        id: 1,
+        name: "Level 2",
+        theme: "Seafood Feast",
+        engine: "TUNA",
+        maxChain: 8,
+        catWords: ["SALMON", "CLAW", "WHISKERS", "MEOW", "KITTY"],
+        // Optimal 8-word path: TUNA -> ANCHOVY -> YUMMY -> YARD -> DISH -> HERRING -> GOLDFISH -> HUNGRY
+        // Wait—let's guarantee exact letter links!
+        // TUNA (A) -> ANCHOVY (Y) -> YUMMY (Y) -> YELLOWTAIL (L) -> LOBSTER (R) -> RAW (W) -> WHISKERS (S) -> SALMON (N)
+        // Decoys: CLAW, MEOW, CRAB, SHRIMP
+        words: ["ANCHOVY", "YUMMY", "YELLOWTAIL", "LOBSTER", "RAW", "WHISKERS", "SALMON", "CLAW", "MEOW", "CRAB", "SHRIMP"]
+      },
+      {
+        id: 2,
+        name: "Level 3",
+        theme: "Alley Cat Night",
+        engine: "STRAY",
+        maxChain: 9,
+        catWords: ["YOWL", "FELINE", "TABBY", "TOMCAT", "POUNCE"],
+        // Optimal 9-word path:
+        // STRAY (Y) -> YOWL (L) -> LANTERN (N) -> NIGHT (T) -> TOMCAT (T) -> TABBY (Y) -> YARD (D) -> DARK (K) -> KITTEN (N)
+        // Decoys: FELINE, POUNCE, MOON, FENCE, SHADOW
+        words: ["YOWL", "LANTERN", "NIGHT", "TOMCAT", "TABBY", "YARD", "DARK", "KITTEN", "FELINE", "POUNCE", "MOON", "FENCE", "SHADOW"]
+      },
+      {
+        id: 3,
+        name: "Level 4",
+        theme: "Big Cat Safari",
+        engine: "LION",
+        maxChain: 10,
+        catWords: ["OCELOT", "TIGER", "CHEETAH", "JAGUAR", "LEOPARD", "PANTHER", "LYNX"],
+        // Optimal 10-word path:
+        // LION (N) -> NATURE (E) -> EXOTIC (C) -> CHEETAH (H) -> HUNTER (R) -> ROAR (R) -> RAINFOREST (T) -> TIGER (R) -> RIVER (R) -> ROAM
+        // Let's make it packed with big cats:
+        // LION (N) -> NIGHTFALL (L) -> LEOPARD (D) -> DUSK (K) -> KING (G) -> GRASSLAND (D) -> DEN (N) -> NIMBLE (E) -> EXOTIC (C) -> CHEETAH
+        // Decoys: JAGUAR, OCELOT, PANTHER, LYNX, SAVANNA
+        words: ["NIGHTFALL", "LEOPARD", "DUSK", "KING", "GRASSLAND", "DEN", "NIMBLE", "EXOTIC", "CHEETAH", "JAGUAR", "OCELOT", "PANTHER", "LYNX", "SAVANNA"]
+      }
+    ];
+
+    let currentLevelIdx = 0;
+    let train = [];
+    let availableWords = [];
+    let levelBest = [1, 1, 1, 1];
+    let draggedWord = null;
+
+    // DOM References
+    const levelBarEl = document.getElementById("level-bar");
+    const trainTrackEl = document.getElementById("train-track");
+    const wordPoolEl = document.getElementById("word-pool");
+    const lengthEl = document.getElementById("length-display");
+    const scoreEl = document.getElementById("score-display");
+    const bestEl = document.getElementById("best-display");
+    const starsEl = document.getElementById("stars-display");
+    const themeTitleEl = document.getElementById("theme-title");
+    const neededLetterEl = document.getElementById("needed-letter");
+    const feedbackEl = document.getElementById("feedback-msg");
+
+    function shuffle(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function renderLevelTabs() {
+      levelBarEl.innerHTML = LEVELS.map((lvl, idx) => `
+        <button class="level-tab ${idx === currentLevelIdx ? 'active' : ''}" onclick="loadLevel(${idx})">
+          <strong>${lvl.name}</strong>
+          <span>${lvl.theme}</span>
+        </button>
+      `).join("");
+    }
+
+    function loadLevel(idx) {
+      currentLevelIdx = idx;
+      const lvl = LEVELS[idx];
+      train = [lvl.engine];
+      availableWords = shuffle(lvl.words);
+
+      themeTitleEl.textContent = `Theme: ${lvl.theme}`;
+      setFeedback(`Build a train starting from "${lvl.engine}". Max possible cars: ${lvl.maxChain}!`, "");
+      renderLevelTabs();
+      renderAll();
+    }
+
+    function getNeededLetter() {
+      const lastWord = train[train.length - 1];
+      return lastWord.slice(-1);
+    }
+
+    function calculateScore() {
+      const lvl = LEVELS[currentLevelIdx];
+      let total = 0;
+      train.forEach((word, idx) => {
+        if (idx === 0) return; // Engine is starter
+        let pts = word.length * 10 + idx * 15;
+        if (lvl.catWords.includes(word)) pts *= 2;
+        total += pts;
+      });
+      return total;
+    }
+
+    function getStars(len, max) {
+      if (len >= max) return "⭐⭐⭐";
+      if (len >= max - 1) return "⭐⭐☆";
+      if (len >= Math.ceil(max / 2)) return "⭐☆☆";
+      return "☆☆☆";
+    }
+
+    function renderAll() {
+      const lvl = LEVELS[currentLevelIdx];
+      const needed = getNeededLetter();
+
+      if (train.length > levelBest[currentLevelIdx]) {
+        levelBest[currentLevelIdx] = train.length;
+      }
+
+      lengthEl.textContent = `${train.length} / ${lvl.maxChain}`;
+      scoreEl.textContent = calculateScore();
+      bestEl.textContent = `${levelBest[currentLevelIdx]} / ${lvl.maxChain}`;
+      starsEl.textContent = getStars(train.length, lvl.maxChain);
+      neededLetterEl.textContent = needed;
+
+      // Render Train Cars + Drop Zone
+      trainTrackEl.innerHTML = "";
+      train.forEach((word, index) => {
+        const car = document.createElement("div");
+        const isEngine = index === 0;
+        const isCat = lvl.catWords.includes(word);
+        car.className = `train-car ${isEngine ? 'engine' : ''} ${!isEngine && isCat ? 'catnip' : ''}`;
+
+        const startChar = word[0];
+        const midChars = word.slice(1, -1);
+        const endChar = word.slice(-1);
+
+        car.innerHTML = `${isEngine ? '🚂 ' : ''}${startChar}${midChars}<span style="text-decoration:underline;">${endChar}</span>${!isEngine && isCat ? ' 🐾' : ''}`;
+        car.title = isEngine ? "Train Engine" : "Click to remove this car and any cars after it";
+
+        if (!isEngine) {
+          car.addEventListener("click", () => removeFromTrain(index));
+        }
+        trainTrackEl.appendChild(car);
+      });
+
+      // Drop Slot at end of train
+      const slot = document.createElement("div");
+      slot.className = "drop-slot";
+      slot.textContent = `+ Drop "${needed}..." word here`;
+
+      slot.addEventListener("dragover", e => {
+        e.preventDefault();
+        slot.classList.add("drag-over");
+      });
+
+      slot.addEventListener("dragleave", () => {
+        slot.classList.remove("drag-over");
+      });
+
+      slot.addEventListener("drop", e => {
+        e.preventDefault();
+        slot.classList.remove("drag-over");
+        const word = e.dataTransfer.getData("text/plain") || draggedWord;
+        if (word) tryAddWord(word);
+      });
+
+      trainTrackEl.appendChild(slot);
+      trainTrackEl.scrollLeft = trainTrackEl.scrollWidth;
+
+      // Render Word Bank
+      wordPoolEl.innerHTML = "";
+      availableWords.forEach(word => {
+        const isCat = lvl.catWords.includes(word);
+        const tile = document.createElement("div");
+        tile.className = `word-tile ${isCat ? 'catnip-tile' : ''}`;
+        tile.draggable = true;
+        tile.innerHTML = `<span class="letter-badge">${word[0]}</span>${word.slice(1)}${isCat ? ' 🐾' : ''}`;
+
+        tile.addEventListener("dragstart", e => {
+          draggedWord = word;
+          tile.classList.add("dragging");
+          e.dataTransfer.setData("text/plain", word);
+        });
+
+        tile.addEventListener("dragend", () => {
+          draggedWord = null;
+          tile.classList.remove("dragging");
+        });
+
+        // Also allow single-click to couple to train for accessibility/mobile
+        tile.addEventListener("click", () => tryAddWord(word));
+
+        wordPoolEl.appendChild(tile);
+      });
+    }
+
+    function tryAddWord(word) {
+      const needed = getNeededLetter();
+      const lvl = LEVELS[currentLevelIdx];
+
+      if (word[0] !== needed) {
+        setFeedback(`❌ "${word}" starts with "${word[0]}", but your train needs "${needed}"!`, "error");
+        return;
+      }
+
+      train.push(word);
+      availableWords = availableWords.filter(w => w !== word);
+
+      if (train.length === lvl.maxChain) {
+        setFeedback(`🏆 MAXIMUM TRAIN REACHED (${lvl.maxChain} cars)! Click "Complete Train" to claim your 3 stars!`, "bonus");
+      } else if (lvl.catWords.includes(word)) {
+        setFeedback(`🐾 Catnip Bonus! Coupled "${word}" (2x points). Next needed: "${getNeededLetter()}".`, "bonus");
+      } else {
+        setFeedback(`✅ Coupled "${word}"! Next needed letter: "${getNeededLetter()}".`, "success");
+      }
+
+      renderAll();
+    }
+
+    function removeFromTrain(index) {
+      if (index <= 0) return;
+      const removed = train.splice(index);
+      availableWords.push(...removed);
+      setFeedback(`↩️ Uncoupled ${removed.length} car(s). Ready for a word starting with "${getNeededLetter()}".`, "");
+      renderAll();
+    }
+
+    function setFeedback(text, type) {
+      feedbackEl.textContent = text;
+      feedbackEl.className = "feedback-msg " + (type ? `msg-${type}` : "");
+    }
+
+    // Button Events
+    document.getElementById("undo-btn").addEventListener("click", () => {
+      if (train.length > 1) {
+        removeFromTrain(train.length - 1);
+      }
+    });
+
+    document.getElementById("reset-btn").addEventListener("click", () => {
+      loadLevel(currentLevelIdx);
+    });
+
+    document.getElementById("finish-btn").addEventListener("click", () => {
+      const lvl = LEVELS[currentLevelIdx];
+      const stars = getStars(train.length, lvl.maxChain);
+      document.getElementById("sum-theme").textContent = `${lvl.name}: ${lvl.theme}`;
+      document.getElementById("sum-length").textContent = `${train.length} out of ${lvl.maxChain} cars`;
+      document.getElementById("sum-score").textContent = calculateScore();
+      document.getElementById("sum-stars").textContent = stars;
+
+      const remainingMoves = availableWords.filter(w => w[0] === getNeededLetter());
+      if (train.length >= lvl.maxChain) {
+        document.getElementById("sum-tip").textContent = "Purr-fect! You found the longest possible train for this theme!";
+      } else if (remainingMoves.length > 0) {
+        document.getElementById("sum-tip").textContent = `Hint: You still had ${remainingMoves.length} valid word(s) in your basket starting with "${getNeededLetter()}"!`;
+      } else {
+        document.getElementById("sum-tip").textContent = "Tip: Try uncoupling a few cars earlier in the train to avoid dead-end decoy words.";
+      }
+
+      const nextBtn = document.getElementById("next-level-btn");
+      nextBtn.textContent = currentLevelIdx < LEVELS.length - 1 ? "Next Theme Level ➡️" : "Play Again from Level 1 🔄";
+      document.getElementById("summary-modal").classList.remove("hidden");
+    });
+
+    document.getElementById("next-level-btn").addEventListener("click", () => {
+      document.getElementById("summary-modal").classList.add("hidden");
+      const nextIdx = (currentLevelIdx + 1) % LEVELS.length;
+      loadLevel(nextIdx);
+    });
+
+    document.getElementById("replay-level-btn").addEventListener("click", () => {
+      document.getElementById("summary-modal").classList.add("hidden");
+    });
+
+    document.getElementById("open-rules-btn").addEventListener("click", () => {
+      document.getElementById("rules-modal").classList.remove("hidden");
+    });
+
+    document.getElementById("close-rules-btn").addEventListener("click", () => {
+      document.getElementById("rules-modal").classList.add("hidden");
+    });
+
+    // Initialize Level 1
+    loadLevel(0);
+  </script>
+</body>
+</html>
