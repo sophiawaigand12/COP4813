@@ -104,7 +104,7 @@
     }
 
     .level-tab.active {
-      background: #fff8eb;
+      background: #ffebfe;
       border-color: var(--primary);
     }
 
@@ -641,7 +641,7 @@
       starsEl.textContent = getStars(train.length, lvl.maxChain);
       neededLetterEl.textContent = needed;
 
-      // Render Train Cars + Drop Zone
+      // Render 
       trainTrackEl.innerHTML = "";
       train.forEach((word, index) => {
         const car = document.createElement("div");
@@ -800,7 +800,7 @@
       document.getElementById("rules-modal").classList.add("hidden");
     });
 
-    // Initialize Level 1
+    
     loadLevel(0);
   </script>
 </body>
